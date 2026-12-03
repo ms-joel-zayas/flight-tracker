@@ -220,9 +220,22 @@ export class HistoryStore {
     this.deleteSeededPositions = this.database.prepare(
       "DELETE FROM positions WHERE flight_session_id LIKE 'seed:%'",
     );
+    // Week 13: rows imported with npm run import-csv are test fixtures ("fixture:" sessions).
+    // The 7-day retention never deletes them, so verification can always use the same recorded data.
     this.deleteOldPositions = this.database.prepare(
-      "DELETE FROM positions WHERE captured_at < ?",
+      "DELETE FROM positions WHERE captured_at < ? AND (flight_session_id IS NULL OR flight_session_id NOT LIKE 'fixture:%')",
     );
+    this.upsertFixturePosition = this.database.prepare(`
+      INSERT OR REPLACE INTO positions (
+        aircraft_id, flight_session_id, captured_at, observed_at, callsign, flight_number, tail_number,
+        aircraft_type, latitude, longitude, altitude_feet, speed_knots, heading_degrees, origin, destination,
+        on_ground, first_observed_at, departure_time_source, eta, progress_percent, emergency_active
+      ) VALUES (
+        @aircraft_id, @flight_session_id, @captured_at, @observed_at, @callsign, @flight_number, @tail_number,
+        @aircraft_type, @latitude, @longitude, @altitude_feet, @speed_knots, @heading_degrees, @origin, @destination,
+        @on_ground, @first_observed_at, @departure_time_source, @eta, @progress_percent, @emergency_active
+      )
+    `);
     this.selectHistory = this.database.prepare(`
       SELECT * FROM positions
       WHERE aircraft_id = ? AND captured_at BETWEEN ? AND ?
@@ -300,6 +313,16 @@ export class HistoryStore {
 
   removeSeededPositions() {
     return this.deleteSeededPositions.run().changes;
+  }
+
+  // Week 13: write rows from a CSV export back into SQLite as fixtures (see scripts/import-csv.js).
+  // INSERT OR REPLACE: importing the same file twice, or over rows still in the database, is safe.
+  importFixturePositions(rows) {
+    const insertAll = this.database.transaction((items) => {
+      for (const item of items) this.upsertFixturePosition.run(item);
+      return items.length;
+    });
+    return insertAll(rows);
   }
 
   removePositionsBefore(timestampMs) {

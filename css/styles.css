@@ -23,6 +23,7 @@
   --light: #ececec;
   --lighter: #f6f6f6;
   --paper: #ffffff;
+  --alert: #c8102e;   /* Week 13: the one color in the wireframe, used only for emergencies (REQ-09) */
 
   --line: 2px;
   --radius: 8px;
@@ -258,9 +259,9 @@ ul { list-style: none; }
 .flight-row__name { font-size: 15px; }
 .flight-row__route { font-size: 12px; color: #555555; }
 .flight-row__flag { display: none; font-weight: bold; }
-.flight-row.is-alert .flight-row__flag { display: inline; }
-.flight-row.is-alert .flight-row__dot { background: var(--ink); }
-.flight-row.is-alert .flight-row__name { text-decoration: underline; }
+.flight-row.is-alert .flight-row__flag { display: inline; color: var(--alert); }
+.flight-row.is-alert .flight-row__dot { background: var(--alert); border-color: var(--alert); }
+.flight-row.is-alert .flight-row__name { text-decoration: underline; color: var(--alert); }
 
 .flight-list__empty { padding: 16px 12px; color: var(--gray); }
 
@@ -443,13 +444,15 @@ ul { list-style: none; }
 }
 .marker[aria-pressed="true"] .marker__nose::before { background: var(--ink); }
 
-.marker.is-alert { background: var(--ink); border-color: var(--ink); }
-.marker.is-alert .marker__nose::before { background: var(--ink); }
+/* REQ-09: red icon with a flashing outline. Not color alone: the pulse, the ⚠ flag and the banner text say it too. */
+.marker.is-alert { background: var(--alert); border-color: var(--alert); }
+.marker.is-alert .marker__nose::before { background: var(--alert); }
+.marker.is-alert .marker__label { color: var(--paper); background: var(--alert); }
 .marker.is-alert::after {   /* pulsing outline (REQ-09) */
   content: "";
   position: absolute;
   inset: -9px;
-  border: var(--line) solid var(--ink);
+  border: 3px solid var(--alert);
   border-radius: 50%;
   animation: pulse 1.2s ease-out infinite;
   pointer-events: none;
@@ -521,7 +524,7 @@ ul { list-style: none; }
   gap: 10px;
   padding: 6px 8px 6px 14px;
   color: var(--paper);
-  background: var(--ink);
+  background: var(--alert);
   border: var(--line) solid var(--ink);
   border-radius: var(--radius);
 }

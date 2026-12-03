@@ -1,8 +1,8 @@
-# Flight Tracker — Week 12
+# Flight Tracker — Week 13
 
 This is the MatrixSpace and Uxbridge High School internship flight tracker.
 
-> This branch (`v7-final`) is the mentor reference for Week 12. Students do the Week 12 work in their own `v7-uxbridge` branch, created from their final Week 11 work, and use this branch as a reference, not as an answer key to copy.
+> This branch (`v8-final`) is the mentor reference for Week 13. Students do the Week 13 work in their own `v8-uxbridge` branch, created from their final Week 12 work, and use this branch as a reference, not as an answer key to copy.
 
 Week 10 connects the same frontend to two kinds of data:
 
@@ -78,6 +78,23 @@ Week 11 turns recorded flights into answers. Nothing on the map changes; the new
 
 An empty cell means "missing", not zero. Leave empty cells out of averages and count them as missing data instead.
 
+## Week 13: traceability and readiness
+
+Week 13 asks: did we build what the requirements say, and can we prove it? The mentor reference answer is **[docs/TRACEABILITY.md](docs/TRACEABILITY.md)**: one row per student requirement (REQ-02 to REQ-09) with where it is implemented, its status, how it will be proven, and where the evidence is. Screenshots are in `docs/evidence/`.
+
+- **Find a requirement in the code.** Search for its ID (for example `REQ-04`). Each function in `js/app.js` that implements a requirement starts with a `// REQ-xx` comment; page sections are labelled in `index.html` and `css/styles.css`.
+- **Keep the test data.** The backend deletes recorded rows after 7 days, so Week 13–14 tests would not be repeatable. Stop the server, then load the recordings back in as fixtures that are never deleted:
+
+  ```sh
+  npm run import-csv -- data/recorded-day.csv data/recorded-2026-11-18.csv
+  ```
+
+  Timestamps stay as recorded; importing twice is safe. Replay dates 2026-11-17 and 2026-11-18 then always exist.
+  - `data/recorded-day.csv`: 17 Nov, 5:27–7:34 pm, 193 aircraft (Week 11).
+  - `data/recorded-2026-11-18.csv`: 18 Nov, almost the full day, 942 aircraft.
+- **Test an emergency on demand (REQ-09).** No recording contains a real emergency. Set `DEMO_EMERGENCY=N101NY` in `.env` and restart: that callsign shows as a test emergency (squawk 7700) in live and replay, with the reason "Test emergency (DEMO_EMERGENCY)". Nothing is saved to the database. Leave it blank for normal use.
+- **REQ-09 is now red.** Red is the only color in the black-and-white wireframe, used only for emergencies: red icon with a pulsing outline, red alert banner, red ⚠ in the list. The pulse, the ⚠ and the banner text mean it never relies on color alone.
+
 ## Week 12: interaction and visualization
 
 Week 12 is about what the user sees when they pick one aircraft. Run `npm install` once after pulling this branch: it adds Chart.js.
@@ -111,7 +128,7 @@ Use REPLAY on **2026-11-17**. Frame times are UTC; Uxbridge is 5 hours behind.
 | 2 · 22:44 | N53569 | Airborne at −125 ft: the value is shown as reported (the Week 11 anomaly). |
 | 2026-11-18, frame 1 · 00:14 | N789FD (B752) | No callsign: the list shows the tail number instead; Callsign shows "Not available"; on the ground, no route. |
 
-> The backend keeps 7 days of history (`HISTORY_RETENTION_HOURS=168`). Without a longer setting, the 17 November recording is deleted after 24 November. `data/recorded-day.csv` keeps a copy either way.
+> The backend keeps 7 days of history (`HISTORY_RETENTION_HOURS=168`). From Week 13, `npm run import-csv` restores the recordings as fixtures that are never deleted (see above).
 
 ## Student work and mentor-owned code
 
@@ -237,7 +254,10 @@ flight-tracker/
     export.js                Week 11 CSV/JSON export of one recorded day
   js/analysis.js             Week 11 reference analysis measures
   js/chart-data.js           Week 12 chart series and summary sentence (used by js/app.js)
-  scripts/                   analyze.js and export-day.js (npm run analyze / export-day)
+  backend/fixtures.js        Week 13: CSV rows -> fixture rows (npm run import-csv)
+  data/                      recorded CSV exports (Week 11 and Week 13 test data)
+  docs/TRACEABILITY.md       Week 13 mentor reference traceability matrix; evidence in docs/evidence/
+  scripts/                   analyze.js, export-day.js, import-csv.js (npm run analyze / export-day / import-csv)
   test/                      backend/API contract tests
   docs/                      earlier mentor references
   BACKEND.md                 backend operations and provider details
@@ -252,6 +272,7 @@ npm test
 - `npm run test:backend` checks normalization, providers, fallback behavior, caching, SQLite, replay, and our API contract.
 - `test/analysis.test.js` and `test/export.test.js` check the Week 11 measures and the export.
 - `npm run test:frontend` runs the Week 8/9 data-quality answer-key tests and the Week 12 chart tests (`tests/chart-data.test.js`).
+- `test/fixtures.test.js` and `test/demo-emergency.test.js` check the Week 13 fixture import and the test-emergency switch.
 - `test/vendor.test.js` checks that the server delivers the Chart.js file the page loads.
 
 See [BACKEND.md](BACKEND.md) for configuration, usage limits, retention, and backend implementation details.

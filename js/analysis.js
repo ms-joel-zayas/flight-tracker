@@ -15,8 +15,17 @@ const EARTH_RADIUS_NM = 3440.065;
 
 /* ---------- reading the data ---------- */
 
+/*
+ * Columns that are names or codes, never numbers. A spreadsheet turned aircraft_id "040128"
+ * into the number 40128 (Week 11): these stay text so that cannot happen here.
+ */
+export const TEXT_COLUMNS = Object.freeze([
+  "captured_at", "aircraft_id", "flight_session_id", "callsign", "flight_number",
+  "tail_number", "aircraft_type", "origin", "destination", "eta",
+]);
+
 /* A minimal CSV reader for the export (handles quoted cells). Empty cells become null; numbers become numbers. */
-export function parseCsv(text) {
+export function parseCsv(text, { textColumns = TEXT_COLUMNS } = {}) {
   const lines = [];
   let row = [];
   let cell = "";
@@ -36,7 +45,10 @@ export function parseCsv(text) {
   }
   if (cell !== "" || row.length) { row.push(cell); lines.push(row); }
   const [header, ...body] = lines.filter((line) => line.length > 1 || line[0] !== "");
-  return body.map((line) => Object.fromEntries(header.map((name, index) => [name, toValue(line[index])])));
+  return body.map((line) => Object.fromEntries(header.map((name, index) => [
+    name,
+    textColumns.includes(name) ? (line[index] === undefined || line[index] === "" ? null : line[index]) : toValue(line[index]),
+  ])));
 }
 
 function toValue(cell) {

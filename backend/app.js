@@ -79,6 +79,27 @@ function replayRequest(request, config) {
   return window.error ? window : { ...window, date: null, intervalSeconds };
 }
 
+// DEMO_EMERGENCY (mentor-only, Week 13): REQ-09 needs an emergency to test, and none of our
+// recordings has one. This marks one callsign as a test emergency in what the API sends.
+// Nothing is written to the database, and the reason says it is a test.
+const DEMO_EMERGENCY_REASON = "Test emergency (DEMO_EMERGENCY)";
+
+function isDemoEmergency(aircraft, callsign) {
+  if (!callsign || !aircraft) return false;
+  return [aircraft.callsign, aircraft.flightNumber, aircraft.tailNumber]
+    .some((value) => String(value || "").trim().toUpperCase() === callsign);
+}
+
+export function withDemoEmergency(aircraft, callsign) {
+  if (!isDemoEmergency(aircraft, callsign)) return aircraft;
+  return { ...aircraft, squawk: "7700", emergency: { code: "7700", reason: DEMO_EMERGENCY_REASON, demo: true } };
+}
+
+function withDemoEmergencyPoint(point, callsign) {
+  if (!isDemoEmergency(point, callsign)) return point;
+  return { ...point, emergencyActive: true, emergencyReason: DEMO_EMERGENCY_REASON };
+}
+
 function groupReplayFrames(points) {
   const frames = [];
   let currentFrame = null;
@@ -126,7 +147,10 @@ export function createApp({
       await new Promise((resolve) => setTimeout(resolve, config.demoTimeoutMs ?? 12_000));
     }
     const snapshot = collector.getSnapshot();
-    response.status(snapshot.meta.status === "starting" ? 503 : 200).json(snapshot);
+    const body = config.demoEmergency
+      ? { ...snapshot, aircraft: snapshot.aircraft.map((item) => withDemoEmergency(item, config.demoEmergency)) }
+      : snapshot;
+    response.status(snapshot.meta.status === "starting" ? 503 : 200).json(body);
   });
 
   app.get("/api/aircraft/:id", async (request, response) => {
@@ -137,7 +161,7 @@ export function createApp({
     }
 
     const enrichedAircraft = await aircraftEnricher.enrich(aircraft);
-    response.json({ aircraft: enrichedAircraft });
+    response.json({ aircraft: withDemoEmergency(enrichedAircraft, config.demoEmergency) });
   });
 
   app.get("/api/aircraft/:id/history", (request, response) => {
@@ -181,6 +205,9 @@ export function createApp({
       : historyStore.getReplay(window.fromMs, window.toMs, MAX_REPLAY_ROWS + 1);
     const truncated = points.length > MAX_REPLAY_ROWS;
     if (truncated) points.pop();
+    const replayPoints = config.demoEmergency
+      ? points.map((point) => withDemoEmergencyPoint(point, config.demoEmergency))
+      : points;
 
     response.json({
       date: window.date,
@@ -190,7 +217,7 @@ export function createApp({
       truncated,
       availableDates: historyStore.getReplayDates?.() || [],
       airports: historyStore.getAirportsForWindow?.(window.fromMs, window.toMs) || [],
-      frames: groupReplayFrames(points),
+      frames: groupReplayFrames(replayPoints),
     });
   });
 

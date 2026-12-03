@@ -1,6 +1,6 @@
 {
   "name": "flight-tracker",
-  "version": "5.0.0",
+  "version": "8.0.0",
   "private": true,
   "type": "module",
   "description": "MatrixSpace and Uxbridge HS flight tracker with a Leaflet frontend and lightweight live-data backend.",
@@ -15,7 +15,8 @@
     "test:frontend": "node --experimental-vm-modules node_modules/jest/bin/jest.js tests",
     "seed": "node --env-file=.env backend/seed.js",
     "analyze": "node scripts/analyze.js",
-    "export-day": "node --env-file=.env scripts/export-day.js"
+    "export-day": "node --env-file=.env scripts/export-day.js",
+    "import-csv": "node --env-file=.env scripts/import-csv.js"
   },
   "dependencies": {
     "better-sqlite3": "^12.11.1",

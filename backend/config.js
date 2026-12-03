@@ -104,6 +104,8 @@ export function loadConfig(environment = process.env) {
     }),
     // Mentor-only: make the live feed fail on purpose (see backend/providers/demo.js). Blank = off.
     demoFailure: choiceSetting(environment, "DEMO_FAILURE", "", DEMO_FAILURE_MODES),
+    // Mentor-only (Week 13): show this callsign as a test emergency (squawk 7700) in live and replay. Blank = off.
+    demoEmergency: String(environment.DEMO_EMERGENCY || "").trim().toUpperCase(),
     // Load data.json into replay when the database has no replay dates yet (see backend/seed.js).
     seedReplayIfEmpty: !["false", "0", "no"].includes(String(environment.SEED_REPLAY_IF_EMPTY ?? "true").trim().toLowerCase()),
     corsOrigins: new Set(

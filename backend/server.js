@@ -68,6 +68,9 @@ const server = app.listen(config.port, () => {
   console.log(`Position providers: ${positionProviders.map((provider) => provider.name).join(" -> ")}`);
   console.log("Selected-aircraft details: ADSBDB enabled (cached, no key required)");
   console.log(`AirLabs enrichment: ${airLabsEnricher.enabled ? "enabled" : "disabled"}`);
+  if (config.demoEmergency) {
+    console.warn(`DEMO_EMERGENCY=${config.demoEmergency} is ON: that callsign is shown as a TEST emergency (squawk 7700) in live and replay. Remove it from .env for normal use.`);
+  }
   if (config.demoFailure) {
     console.warn(`DEMO_FAILURE=${config.demoFailure} is ON: the live feed is failing on purpose. Remove it from .env for normal use.`);
   }

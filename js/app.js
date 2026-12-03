@@ -1,5 +1,5 @@
 /* =====================================================================
-   FLIGHT TRACKER — WEEK 12 INTERACTION + VISUALIZATION FRONTEND
+   FLIGHT TRACKER — WEEK 13 FRONTEND (traceable to the requirements baseline)
 
    JavaScript = behavior. This file controls what happens when someone
    searches, selects an aircraft, changes replay time, or refreshes data.
@@ -14,6 +14,10 @@
    detail panel; the panel shows the four values the user needs first and keeps
    the rest under "More details"; "Route not published" replaces "— → —"; and
    the Chart tab draws altitude or speed over time with Chart.js.
+
+   Week 13: each function that implements a requirement starts with a
+   "// REQ-xx" comment, so docs/TRACEABILITY.md can point to it, and anyone can
+   search the code for a requirement ID to find where it lives.
 
    How this file is organized:
      1. Page pieces and constants
@@ -163,7 +167,7 @@ function replayPoint(point) {
     ...point,
     id,
     aircraftId: point.id,
-    emergency: point.emergencyActive ? { reason: "Emergency" } : null,
+    emergency: point.emergencyActive ? { reason: point.emergencyReason || "Emergency" } : null,
   };
 }
 
@@ -229,6 +233,7 @@ function normalizeReplayAirports(airports) {
     .map((airport) => [airport.code, airport]));
 }
 
+// REQ-04 search (callsign, flight number, tail number) and REQ-05 origin/destination filters
 function flightMatches(aircraft) {
   if (aircraft.emergency) return true;
   const searchable = simplify([
@@ -244,6 +249,7 @@ function flightMatches(aircraft) {
 }
 
 /* ---------- 4. Build and update the flight list and Leaflet map ---------- */
+// REQ-05: the origin and destination drop-downs list only airports in the current data
 function renderFilters() {
   const previousOrigin = state.origin;
   const previousDest = state.dest;
@@ -359,6 +365,7 @@ function recordedReplayPoints(id) {
   return recorded.filter((point) => !Number.isFinite(untilMs) || Date.parse(point.capturedAt) <= untilMs);
 }
 
+// REQ-06: the solid trail behind an aircraft (the dashed projected path is drawn in renderMap)
 function trailFor(aircraft) {
   const points = state.mode === "replay"
     ? recordedReplayPoints(aircraft.id) || replayTrail(aircraft.id)
@@ -525,6 +532,7 @@ function renderMap() {
   if (state.selectedId) mapMarkerById.get(state.selectedId)?.openPopup();
 }
 
+// REQ-05: filtered-out aircraft are hidden in the list and dimmed on the map
 function renderFlights() {
   let visible = 0;
   for (const aircraft of currentAircraft()) {
@@ -710,6 +718,7 @@ async function loadReplayHistory(id) {
 }
 
 /* ---------- 5. Load and show one selected aircraft ---------- */
+// REQ-02 departure, destination and ETA; REQ-08 the side panel with progress bar
 function fillDetail(aircraft, { gone = false } = {}) {
   if (!aircraft) return;
   // The selected aircraft left the tracking area (or this replay frame): keep its last values, say so.
@@ -865,6 +874,7 @@ function setTab(name) {
   if (name === "chart") renderChart();
 }
 
+// REQ-08: the side panel slides away and back
 function setPanel(open) {
   state.panelOpen = open;
   app.dataset.panel = open ? "open" : "closed";
@@ -875,6 +885,7 @@ function setPanel(open) {
 }
 
 /* ---------- 6. Loading, success, stale, and error states ---------- */
+// REQ-03: the status pill says how old the data is (live, stale, replay)
 function renderStatus() {
   if (state.mode === "replay") {
     const frame = state.replayFrames[state.replayIndex];
@@ -952,6 +963,7 @@ function updateReplayControls() {
   }
 }
 
+// REQ-09: alert banner for the first emergency that has not been dismissed
 function renderAlert() {
   const activeIds = new Set(
     currentAircraft().filter((item) => item.emergency).map((item) => item.id),
@@ -1083,6 +1095,7 @@ async function loadReplayDates() {
   updateReplayControls();
 }
 
+// REQ-07: load one recorded date for replay
 async function loadReplay(date = replayDate.value) {
   state.replayRequest?.abort();
   const controller = new AbortController();
@@ -1187,6 +1200,7 @@ function goToReplayFrame(index) {
   scheduleNextFrame();
 }
 
+// REQ-07: replay speed, 1x to 10x
 function setSpeed(speed) {
   state.speed = speed;
   $$("[data-speed]").forEach((button) => {

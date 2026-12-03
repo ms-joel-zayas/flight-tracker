@@ -32,7 +32,7 @@
         <span id="status-text">LOADING DATA…</span>
       </p>
 
-      <span class="badge">v7.0</span>
+      <span class="badge">v8.0</span>
     </div>
   </header>
 
@@ -92,7 +92,7 @@
           <p class="route__missing" id="detail-route-missing" hidden>
             <strong>Route not published.</strong> This flight did not share a route, so only its position, altitude, speed and heading are shown.
           </p>
-          <div class="route" id="detail-route">
+          <div class="route" id="detail-route"><!-- REQ-02 departure + destination, REQ-08 progress bar -->
             <strong class="route__code" id="detail-origin">BOS</strong>
             <div class="progress" id="detail-progress" role="progressbar" aria-label="Flight progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62">
               <span class="progress__bar" id="detail-progress-bar" style="width: 62%"></span>
@@ -103,7 +103,8 @@
             <span><span id="detail-departure-label">Departed</span> <span id="detail-departed">09:12</span></span>
             <strong><span id="detail-eta-label">ETA</span> <span id="detail-eta">14:42</span></strong>
           </div>
-          <!-- Week 12: the four values the user needs first (REQ-02) -->
+          <!-- Week 12: the four values the user needs first. Not a numbered student requirement yet:
+               see docs/TRACEABILITY.md, proposed REQ-10. (REQ-02 is departure, destination and ETA, above.) -->
           <dl class="fields fields--core">
             <div><dt>Callsign</dt><dd id="detail-callsign">ACA2210</dd></div>
             <div><dt>Altitude</dt><dd id="detail-altitude">33,000 ft</dd></div>
