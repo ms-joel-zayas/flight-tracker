@@ -253,7 +253,7 @@ function buildFlightList() {
   rowById.clear();
   flightList.innerHTML = currentAircraft().map((item) => `
     <li>
-      <button class="flight-row${item.emergency ? " is-alert" : ""}" type="button"
+<button class="flight-row${item.emergency ? " is-alert" : ""}${item.id === state.selectedId ? " is-selected" : ""}" type="button"
               data-id="${esc(item.id)}" aria-pressed="${item.id === state.selectedId}">
         <span class="flight-row__dot" aria-hidden="true"></span>
         <span class="flight-row__text">
@@ -469,7 +469,7 @@ function renderMap() {
     pathById.set(aircraft.id, paths);
 
     const button = document.createElement("button");
-    button.className = `marker${aircraft.emergency ? " is-alert" : ""}${dimmed ? " is-dimmed" : ""}`;
+   button.className = `marker${aircraft.emergency ? " is-alert" : ""}${dimmed ? " is-dimmed" : ""}${selected ? " is-selected" : ""}`;
     button.type = "button";
     button.dataset.id = aircraft.id;
     button.dataset.band = altitudeBand(aircraft.altitudeFeet);
@@ -585,8 +585,11 @@ function renderChart() {
 function fillDetail(aircraft) {
   if (!aircraft) return;
   $("#detail-title").textContent = aircraftName(aircraft);
-  $("#detail-origin").textContent = aircraft.origin || "—";
-  $("#detail-dest").textContent = aircraft.destination || "—";
+$("#detail-origin").textContent =
+  aircraft.origin || "Route not published";
+
+$("#detail-dest").textContent =
+  aircraft.destination || "Route not published";
   const observedDeparture = aircraft.departureTime || aircraft.firstObservedAt;
   $("#detail-departure-label").textContent = aircraft.departureTimeSource === "first-observed"
     ? "First observed"
@@ -611,9 +614,11 @@ function fillDetail(aircraft) {
   $("#detail-vertical-rate").textContent = formatVerticalRate(aircraft.verticalRateFpm);
   $("#detail-squawk").textContent = displayValue(aircraft.squawk);
   const altitude = $("#detail-altitude");
-  altitude.textContent = Number.isFinite(aircraft.altitudeFeet)
+altitude.textContent = aircraft.onGround
+  ? "On ground"
+  : Number.isFinite(aircraft.altitudeFeet)
     ? `${Math.round(aircraft.altitudeFeet).toLocaleString()} ft`
-    : aircraft.onGround ? "On ground" : "Not available";
+    : "Not available";
   altitude.classList.toggle("is-missing", !Number.isFinite(aircraft.altitudeFeet));
 
   const progress = Number.isFinite(aircraft.progressPercent)
