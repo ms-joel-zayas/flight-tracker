@@ -38,6 +38,8 @@ import {
   formatVerticalRate,
   requestJson,
 } from "./api.js";
+import { buildSeries, summarizeSeries } from "./chart-data.js";
+
 
 /* ---------- 1. Grab the page pieces and set shared constants ---------- */
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -82,6 +84,7 @@ const state = {
   replayIndex: 0,
   selectedId: null,
   tab: "details",
+  chartField: "altitude",
   panelOpen: true,
   search: "",
   origin: "",
@@ -551,35 +554,92 @@ function calculateProgress(aircraft) {
   );
 }
 
-function chartPoints(points) {
-  const samples = points.filter((point) => Number.isFinite(point.altitudeFeet));
-  if (samples.length < 2) return { samples, points: "" };
-  const altitudes = samples.map((point) => point.altitudeFeet);
-  const minimum = Math.min(...altitudes);
-  const maximum = Math.max(...altitudes);
-  const range = Math.max(maximum - minimum, 1);
-  const graph = samples.map((point, index) => ({
-    x: 4 + (index / (samples.length - 1)) * 192,
-    y: 62 - ((point.altitudeFeet - minimum) / range) * 54,
-  }));
-  return {
-    samples,
-    minimum,
-    maximum,
-    points: graph.map((point) => `${point.x.toFixed(2)},${point.y.toFixed(2)}`).join(" "),
-  };
+let detailChart = null;
+
+function formatUtcTime(ms) {
+  const d = new Date(ms);
+  return `${String(d.getUTCHours()).padStart(2, "0")}:${String(d.getUTCMinutes()).padStart(2, "0")}`;
 }
 
 function renderChart() {
-  const points = state.mode === "replay"
-    ? replayTrail(state.selectedId)
-    : state.historyById.get(state.selectedId) || [];
-  const chart = chartPoints(points);
-  $("#altitude-chart-line").setAttribute("points", chart.points);
-  $("#altitude-chart-note").textContent = chart.samples.length < 2
-    ? "Altitude history is not available yet."
-    : `${chart.samples.length} samples · ${chart.minimum.toLocaleString()}–${chart.maximum.toLocaleString()} ft`;
+  const canvas = $("#detail-chart");
+  const summaryEl = $("#chart-summary");
+  if (!canvas || !summaryEl) return;
+
+  if (!state.selectedId) {
+    summaryEl.textContent = "Select an aircraft to see its history.";
+    if (detailChart) {
+      detailChart.destroy();
+      detailChart = null;
+    }
+    return;
+  }
+
+  const currentFrame = state.mode === "replay" ? state.replayFrames[state.replayIndex] : null;
+  const untilMs = currentFrame ? Date.parse(currentFrame.capturedAt || currentFrame.timestamp) : null;
+
+  const points = state.historyById.get(state.selectedId)
+    || (state.mode === "replay" ? replayTrail(state.selectedId) : []);
+
+  const metric = state.chartField || "altitude";
+  const isSpeed = metric === "speed";
+  const series = buildSeries(points, metric, { untilMs: Number.isFinite(untilMs) ? untilMs : null });
+
+  summaryEl.textContent = summarizeSeries(series);
+
+  let newestValidIndex = -1;
+  series.data.forEach((pt, idx) => {
+    if (pt.y !== null) newestValidIndex = idx;
+  });
+  const pointRadii = series.data.map((_, idx) => (idx === newestValidIndex ? 4 : 0));
+
+  const labels = series.data.map((pt) => formatUtcTime(pt.x));
+  const values = series.data.map((pt) => pt.y);
+  const yLabel = isSpeed ? "Speed (kt)" : "Altitude (ft)";
+    $("#chart-title").textContent = isSpeed ? "SPEED OVER TIME" : "ALTITUDE OVER TIME";
+
+  if (detailChart) {
+    detailChart.destroy();
+  }
+
+  detailChart = new window.Chart(canvas, {
+    type: "line",
+    data: {
+      labels,
+      datasets: [
+        {
+          label: yLabel,
+          data: values,
+          borderColor: "#2563eb",
+          backgroundColor: "rgba(37, 99, 235, 0.12)",
+          borderWidth: 2,
+          tension: 0.2,
+          spanGaps: false,
+          pointRadius: pointRadii,
+          pointHoverRadius: 5,
+          pointBackgroundColor: "#2563eb",
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: false,
+      plugins: {
+        legend: { display: false },
+      },
+      scales: {
+        x: {
+          title: { display: true, text: "Time (UTC)" },
+        },
+        y: {
+          title: { display: true, text: yLabel },
+        },
+      },
+    },
+  });
 }
+
 
 /* ---------- 5. Load and show one selected aircraft ---------- */
 function fillDetail(aircraft) {
@@ -675,10 +735,27 @@ async function loadSelectedAircraft(id) {
   }
   detailStatus.textContent = messages.join(" ");
   fillDetail(currentAircraftById(id));
+  if (state.tab === "chart") renderChart();
   renderMap();
   renderFlights();
   renderSelection();
 }
+
+async function loadReplayHistory(id) {
+  const aircraft = currentAircraftById(id);
+  const aircraftId = aircraft?.aircraftId || id;
+  const dateVal = replayDate?.value;
+  const query = dateVal ? `?date=${encodeURIComponent(dateVal)}` : "";
+  try {
+    const payload = await requestJson(`/api/aircraft/${encodeURIComponent(aircraftId)}/history${query}`);
+    if (state.selectedId !== id || state.mode !== "replay") return;
+    state.historyById.set(id, payload.points || []);
+    if (state.tab === "chart") renderChart();
+  } catch {
+    // Keeps replayTrail fallback if endpoint fails
+  }
+}
+
 
 function selectFlight(id) {
   const aircraft = currentAircraftById(id);
@@ -1091,8 +1168,17 @@ function wireEvents() {
     if (row) selectFlight(row.dataset.id);
   });
   $("#detail-close").addEventListener("click", closeDetail);
-  $("#tab-details").addEventListener("click", () => setTab("details"));
+      $("#tab-details").addEventListener("click", () => setTab("details"));
   $("#tab-chart").addEventListener("click", () => setTab("chart"));
+  $$("[data-chart-field]").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.chartField = button.dataset.chartField;
+      $$("[data-chart-field]").forEach((other) => {
+        other.setAttribute("aria-pressed", String(other === button));
+      });
+      renderChart();
+    });
+  });
   panelHandle.addEventListener("click", () => setPanel(!state.panelOpen));
 
   searchInput.addEventListener("input", () => {
