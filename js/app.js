@@ -258,7 +258,7 @@ function buildFlightList() {
         <span class="flight-row__dot" aria-hidden="true"></span>
         <span class="flight-row__text">
           <strong class="flight-row__name">${esc(aircraftName(item))}</strong>
-          <span class="flight-row__route">${esc(item.origin || "—")} → ${esc(item.destination || "—")}</span>
+          <span class="flight-row__route">${!item.origin || !item.destination ? "Route not published" : `${esc(item.origin)} → ${esc(item.destination)}`}</span>
         </span>
         <span class="flight-row__flag" aria-hidden="true">⚠</span>
       </button>
