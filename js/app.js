@@ -556,9 +556,12 @@ function calculateProgress(aircraft) {
 
 let detailChart = null;
 
-function formatUtcTime(ms) {
-  const d = new Date(ms);
-  return `${String(d.getUTCHours()).padStart(2, "0")}:${String(d.getUTCMinutes()).padStart(2, "0")}`;
+function formatLocalTime(ms) {
+  return new Date(ms).toLocaleTimeString("en-US", {
+    hour: "numeric",
+    minute: "2-digit",
+    timeZone: "America/New_York",
+  });
 }
 
 function renderChart() {
@@ -593,7 +596,7 @@ function renderChart() {
   });
   const pointRadii = series.data.map((_, idx) => (idx === newestValidIndex ? 4 : 0));
 
-  const labels = series.data.map((pt) => formatUtcTime(pt.x));
+  const labels = series.data.map((pt) => formatLocalTime(pt.x));
   const values = series.data.map((pt) => pt.y);
   const yLabel = isSpeed ? "Speed (kt)" : "Altitude (ft)";
     $("#chart-title").textContent = isSpeed ? "SPEED OVER TIME" : "ALTITUDE OVER TIME";
@@ -630,7 +633,7 @@ function renderChart() {
       },
       scales: {
         x: {
-          title: { display: true, text: "Time (UTC)" },
+          title: { display: true, text: "Time (Uxbridge)" },
         },
         y: {
           title: { display: true, text: yLabel },
