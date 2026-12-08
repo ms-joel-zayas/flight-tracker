@@ -326,7 +326,12 @@ ul { list-style: none; }
 .chart-placeholder svg { height: 84px; width: 100%; }
 .chart-placeholder polyline { fill: none; stroke: var(--ink); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
 .chart-placeholder__note { font-size: 11px; color: var(--gray); }
-
+/* Chart tab */
+.chart { display: flex; flex-direction: column; gap: 8px; }
+.chart__header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.chart__title { font-size: 12px; font-weight: bold; letter-spacing: 0.06em; }
+.chart__canvas { position: relative; height: 180px; width: 100%; }
+.chart__summary { font-size: 11px; color: var(--gray); }
 
 /* ---------- 8. Map (Leaflet draws the map; these rules style what we add to it) ---------- */
 .map {
