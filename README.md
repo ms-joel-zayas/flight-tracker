@@ -1,8 +1,8 @@
-# Flight Tracker — Week 13
+# Flight Tracker — Week 14
 
 This is the MatrixSpace and Uxbridge High School internship flight tracker.
 
-> This branch (`v8-final`) is the mentor reference for Week 13. Students do the Week 13 work in their own `v8-uxbridge` branch, created from their final Week 12 work, and use this branch as a reference, not as an answer key to copy.
+> This branch (`v9-final`) is the mentor reference for Week 14. Students do the Week 14 work in their own `v9-uxbridge` branch, created from their final Week 13 work, and use this branch as a reference, not as an answer key to copy.
 
 Week 10 connects the same frontend to two kinds of data:
 
@@ -77,6 +77,28 @@ Week 11 turns recorded flights into answers. Nothing on the map changes; the new
 | `emergency_active` | 1 when the aircraft squawked an emergency code |
 
 An empty cell means "missing", not zero. Leave empty cells out of averages and count them as missing data instead.
+
+## Week 14: verification and evidence
+
+Week 14 proves the requirements with tests. The mentor reference is **[docs/VERIFICATION.md](docs/VERIFICATION.md)**: 9 requirement tests and 6 edge cases, each with steps, expected result, actual result, PASS/FAIL and evidence (`docs/evidence/`). Failures are recorded in **[docs/DEFECTS.md](docs/DEFECTS.md)**.
+
+- **Fixed in v9.0 (D1):** clicking an aircraft on the map now opens its details. Before, Leaflet treated the click as a click on the empty map and closed the popup and panel straight away (`closePopupOnClick: false` in `initializeMap()`).
+- **Still open for Week 15:**
+  - D2: the replay speed buttons have no effect.
+  - D3: a selected aircraft hidden by a filter keeps its panel open.
+  - D4: a database with only imported fixtures has no airport positions.
+- **Every state a test needs can be caused on purpose:**
+
+  | To test… | Use |
+  |---|---|
+  | The same flights every time | `npm run import-csv -- data/recorded-day.csv data/recorded-2026-11-18.csv` |
+  | An emergency | `DEMO_EMERGENCY=N101NY` |
+  | No aircraft | `DEMO_FAILURE=empty` |
+  | Data unavailable | `DEMO_FAILURE=down` |
+  | Stale data (needs internet) | `DEMO_FAILURE=stale` |
+  | A slow answer | `DEMO_FAILURE=timeout` |
+
+- **Automated checks:** `npm test` (backend and frontend checks) proves the logic underneath. The manual tests prove what a user sees.
 
 ## Week 13: traceability and readiness
 
@@ -257,6 +279,8 @@ flight-tracker/
   backend/fixtures.js        Week 13: CSV rows -> fixture rows (npm run import-csv)
   data/                      recorded CSV exports (Week 11 and Week 13 test data)
   docs/TRACEABILITY.md       Week 13 mentor reference traceability matrix; evidence in docs/evidence/
+  docs/VERIFICATION.md       Week 14 mentor reference verification matrix
+  docs/DEFECTS.md            Week 14 defect list (D1 fixed in v9.0; D2-D4 open)
   scripts/                   analyze.js, export-day.js, import-csv.js (npm run analyze / export-day / import-csv)
   test/                      backend/API contract tests
   docs/                      earlier mentor references

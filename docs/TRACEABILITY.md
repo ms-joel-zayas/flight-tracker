@@ -1,5 +1,7 @@
 # Sample Traceability Review (mentor reference, Week 13)
 
+> Week 14 update: the tests for every row, with results, are in `docs/VERIFICATION.md`; defects in `docs/DEFECTS.md`.
+
 This is one possible answer for the Week 13 Core work: a simplified traceability matrix for the students' requirements baseline (Week 3, finalized in Week 5). Students build their own from their own code and evidence, then compare. It is a reference, not an answer key to copy.
 
 **Traceability** connects each need to a requirement, a design element, the code that implements it, and the evidence that proves it:

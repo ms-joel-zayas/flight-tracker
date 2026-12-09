@@ -286,7 +286,12 @@ function buildFlightList() {
 }
 
 function initializeMap() {
-  map = globalThis.L.map("map-canvas", { minZoom: 3 });
+  // Week 14 fix for D1 (docs/DEFECTS.md): our aircraft markers are not Leaflet-interactive, so Leaflet
+  // treats a click on one as a click on the empty map. With Leaflet's default closePopupOnClick, that
+  // click closed the popup selectFlight() had just opened, and our "popupclose" handler then closed the
+  // panel: selecting from the map never worked. Clicks on empty map still close the popup, through
+  // our own map "click" handler below (closeDetail).
+  map = globalThis.L.map("map-canvas", { minZoom: 3, closePopupOnClick: false });
   const tiles = globalThis.L.tileLayer(TILE_URL, {
     maxZoom: 19,
     attribution: TILE_ATTRIBUTION,

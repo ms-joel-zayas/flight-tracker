@@ -1,6 +1,6 @@
 {
   "name": "flight-tracker",
-  "version": "8.0.0",
+  "version": "9.0.0",
   "private": true,
   "type": "module",
   "description": "MatrixSpace and Uxbridge HS flight tracker with a Leaflet frontend and lightweight live-data backend.",
