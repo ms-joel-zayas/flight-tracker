@@ -1094,18 +1094,21 @@ async function loadReplay(date = replayDate.value) {
     }
   }
 }
-
 async function setMode(mode) {
   setPlaying(false);
   if (state.mode !== mode) closeDetail();
   state.mode = mode;
+
   if (mode === "replay") {
     if (!state.replayDates.length) await loadReplayDates();
     renderCurrent();
-    if (state.replayDates.length) await loadReplay(replayDate.value || state.replayDates[0]);
+    if (state.replayDates.length) {
+      await loadReplay(replayDate.value || state.replayDates[0]);
+    }
     return;
   }
-  renderCurrent();
+
+   renderCurrent();
   fitLiveRegion();
 }
 
@@ -1117,6 +1120,7 @@ function replayDelay() {
     : (Number(state.meta.refreshIntervalSeconds) || 30) * 1000;
   return Math.max(250, Math.min(30_000, recordedDelay / state.speed));
 }
+
 
 function scheduleNextFrame() {
   clearTimeout(state.replayTimerId);
