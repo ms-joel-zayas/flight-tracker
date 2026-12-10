@@ -165,8 +165,17 @@ function replayAircraft() {
   return (state.replayFrames[state.replayIndex]?.aircraft || []).map(replayPoint);
 }
 
+// TEST SWITCH (REQ-09): open the app with ?demoEmergency=CALLSIGN to mark that one aircraft as a test emergency
+const demoEmergency = new URLSearchParams(window.location.search).get("demoEmergency")?.trim().toUpperCase();
+
+function withDemoEmergency(aircraft) {
+  if (!demoEmergency || String(aircraft.callsign || "").trim().toUpperCase() !== demoEmergency) return aircraft;
+  return { ...aircraft, emergency: { reason: "TEST EMERGENCY (demoEmergency)" } };
+}
+
 function currentAircraft() {
-  return state.mode === "replay" ? replayAircraft() : state.aircraft;
+  const list = state.mode === "replay" ? replayAircraft() : state.aircraft;
+  return list.map(withDemoEmergency);
 }
 
 function currentAirports() {

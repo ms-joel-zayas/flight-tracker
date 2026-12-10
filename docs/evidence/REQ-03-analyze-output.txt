@@ -1,0 +1,17 @@
+
+> flight-tracker@5.0.0 analyze
+> node scripts/analyze.js data/recorded-day.csv
+
+Analysis of data/recorded-day.csv
+Time span (UTC): 2026-11-17T22:27:27.101Z to 2026-11-18T00:34:27.691Z
+Rows: 3,640  Snapshots: 255  Distinct aircraft: 193
+Altitude (airborne rows): min -400 ft, max 41,000 ft, average 12,696 ft, median 8,175 ft
+Speed (airborne rows): min 6 kt, max 518 kt, average 257 kt
+Missing: callsign 1.4%, altitude 8.6%, route 71.2%, aircraft type 0.3%
+Aircraft with a known route: 82 of 193
+Median minutes each aircraft was seen: 6.5  Median seconds between updates: 30
+Farthest from Uxbridge: 25 nm  Emergency rows: 0
+Distinct aircraft per UTC hour (Uxbridge is UTC-5 in winter, UTC-4 in summer):
+  2026-11-17 22:00    69 aircraft   1022 rows  66 of 120 snapshots  average in view 15.5
+  2026-11-17 23:00   101 aircraft   1680 rows  120 of 120 snapshots average in view 14.0
+  2026-11-18 00:00    62 aircraft    938 rows  69 of 120 snapshots  average in view 13.6
