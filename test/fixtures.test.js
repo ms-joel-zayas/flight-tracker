@@ -4,7 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { HistoryStore } from "../backend/database.js";
-import { fixtureRow, withFirstObserved } from "../backend/fixtures.js";
+import { airportRow, fixtureRow, withFirstObserved } from "../backend/fixtures.js";
 import { parseCsv } from "../js/analysis.js";
 
 const csv = [
@@ -55,4 +55,17 @@ test("fixtures survive the 7-day cleanup; normal rows do not", (context) => {
   assert.equal(left.length, 2);
   assert.ok(left.every((point) => point.flightSessionId.startsWith("fixture:")));
   assert.deepEqual(store.getReplayDates(), ["2026-11-17"]);
+});
+
+test("D4 fix: airports from data/airports.csv load into a fresh database (Week 15)", (context) => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "airports-"));
+  context.after(() => fs.rmSync(directory, { recursive: true, force: true }));
+  const store = new HistoryStore(path.join(directory, "test.db"));
+  context.after(() => store.close());
+  const rows = parseCsv("code,iata,icao,name,latitude,longitude\nAPC,APC,KAPC,Napa County,38.2132,-122.281\n0MA1,,0MA1,Heliport,42.36,-71.07\nBAD,,,,,\n");
+  assert.equal(rows[1].code, "0MA1"); // stays text
+  const airports = rows.map(airportRow).filter(Boolean);
+  assert.equal(airports.length, 2);
+  assert.equal(store.importAirports(airports), 2);
+  assert.deepEqual(store.getAirportsByCodes(["APC", "ZZZ"]).map((a) => a.code), ["APC"]);
 });

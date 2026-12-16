@@ -22,6 +22,7 @@ const EARTH_RADIUS_NM = 3440.065;
 export const TEXT_COLUMNS = Object.freeze([
   "captured_at", "aircraft_id", "flight_session_id", "callsign", "flight_number",
   "tail_number", "aircraft_type", "origin", "destination", "eta",
+  "code", "iata", "icao", "name", // data/airports.csv (Week 15)
 ]);
 
 /* A minimal CSV reader for the export (handles quoted cells). Empty cells become null; numbers become numbers. */

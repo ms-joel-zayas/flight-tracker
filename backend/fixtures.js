@@ -45,6 +45,14 @@ export function fixtureRow(row) {
  * The export has no "first observed" column, so work it out again: the earliest row of each
  * flight session. The detail panel shows it as "First observed".
  */
+// Week 15 (D4): one row of data/airports.csv -> an airport record, or null if it has no position.
+export function airportRow(row) {
+  const latitude = number(row.latitude);
+  const longitude = number(row.longitude);
+  if (!row.code || latitude === null || longitude === null) return null;
+  return { code: String(row.code), iata: row.iata ?? null, icao: row.icao ?? null, name: row.name ?? null, latitude, longitude };
+}
+
 export function withFirstObserved(rows) {
   const first = new Map();
   for (const row of rows) {

@@ -10,6 +10,7 @@ import {
   formatVerticalRate,
   projectPosition,
   projectedAircraft,
+  replayFrameDelayMs,
 } from "../js/api.js";
 
 const region = { latitude: 42, longitude: -71, radiusNm: 60 };
@@ -74,4 +75,13 @@ test("an update age of null means no update yet, not 'updated now'", () => {
   assert.equal(currentUpdateAgeSeconds({}), null);
   assert.equal(formatAge(currentUpdateAgeSeconds({ updatedAt: null, updateAgeSeconds: null })), "waiting for first update");
   assert.equal(currentUpdateAgeSeconds({ updatedAt: null, updateAgeSeconds: 0 }), 0);
+});
+
+test("D2 fix: each replay speed has its own frame delay (Week 15)", () => {
+  assert.equal(replayFrameDelayMs(1), 8000);
+  assert.equal(replayFrameDelayMs(2), 4000);
+  assert.equal(replayFrameDelayMs(5), 1600);
+  assert.equal(replayFrameDelayMs(10), 800);
+  assert.ok(replayFrameDelayMs(10) < replayFrameDelayMs(1)); // the bug: both were 30 s
+  assert.equal(replayFrameDelayMs(0), 8000); // nonsense speed falls back to 1x
 });

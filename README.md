@@ -1,8 +1,8 @@
-# Flight Tracker — Week 14
+# Flight Tracker — Version 1.0 (Week 15)
 
 This is the MatrixSpace and Uxbridge High School internship flight tracker.
 
-> This branch (`v9-final`) is the mentor reference for Week 14. Students do the Week 14 work in their own `v9-uxbridge` branch, created from their final Week 13 work, and use this branch as a reference, not as an answer key to copy.
+> This branch (`v10-final`, build v10.0) is the mentor reference for Week 15 and the Version 1.0 release candidate. Students do the Week 15 work in their own `v10-uxbridge` branch, created from their final Week 14 work, and use this branch as a reference, not as an answer key to copy.
 
 Week 10 connects the same frontend to two kinds of data:
 
@@ -11,7 +11,21 @@ Week 10 connects the same frontend to two kinds of data:
 
 The frontend does not need to know which outside flight-data service answered. CORS, provider authentication, timeouts, retries, caching, and outages belong to the mentor-owned backend.
 
+## Run the demo
+
+Requirements: Node.js 20 or newer. From a fresh clone:
+
+```sh
+npm install
+cp .env.example .env
+npm run import-csv -- data/recorded-day.csv data/recorded-2026-11-18.csv
+npm start
+```
+
+Open <http://localhost:3000> → REPLAY → 2026-11-17 → step forward once (frame 2) → click N101NY. Release notes: [RELEASE_NOTES.md](RELEASE_NOTES.md). Known issues: [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
+
 ## Run it
+
 
 Requirements: Node.js 20 or newer.
 
@@ -78,15 +92,24 @@ Week 11 turns recorded flights into answers. Nothing on the map changes; the new
 
 An empty cell means "missing", not zero. Leave empty cells out of averages and count them as missing data instead.
 
+## Week 15: defects, debugging, and release
+
+Week 15 fixes the open defects, retests them, and declares Version 1.0 (release candidate, build v10.0).
+
+- **Fixed in v10.0** (details, causes and retests in [docs/DEFECTS.md](docs/DEFECTS.md)):
+  - D2: each replay speed has its own rate (`replayFrameDelayMs()` in `js/api.js`: 1× = 8 s per frame, 10× = 0.8 s).
+  - D3: the detail panel closes when a search or filter hides the selected aircraft (emergencies stay open).
+  - D4: `data/airports.csv` is imported automatically by `npm run import-csv`, so a fresh clone shows projected paths. Rebuild it with `npm run export-airports -- data/*.csv`.
+- **Retest and regression:** the Week 15 section of [docs/VERIFICATION.md](docs/VERIFICATION.md). All 15 tests pass on a fresh database.
+- **Smoke test:** [docs/SMOKE_TEST.md](docs/SMOKE_TEST.md), 5 items, run on every release candidate.
+- **Release package:** [RELEASE_NOTES.md](RELEASE_NOTES.md), [KNOWN_ISSUES.md](KNOWN_ISSUES.md), and "Run the demo" above.
+
 ## Week 14: verification and evidence
 
 Week 14 proves the requirements with tests. The mentor reference is **[docs/VERIFICATION.md](docs/VERIFICATION.md)**: 9 requirement tests and 6 edge cases, each with steps, expected result, actual result, PASS/FAIL and evidence (`docs/evidence/`). Failures are recorded in **[docs/DEFECTS.md](docs/DEFECTS.md)**.
 
 - **Fixed in v9.0 (D1):** clicking an aircraft on the map now opens its details. Before, Leaflet treated the click as a click on the empty map and closed the popup and panel straight away (`closePopupOnClick: false` in `initializeMap()`).
-- **Still open for Week 15:**
-  - D2: the replay speed buttons have no effect.
-  - D3: a selected aircraft hidden by a filter keeps its panel open.
-  - D4: a database with only imported fixtures has no airport positions.
+- **Found and fixed in Week 15 (v10.0):** D2 replay speed buttons had no effect; D3 a hidden selected aircraft kept its panel open; D4 a fixtures-only database had no airport positions.
 - **Every state a test needs can be caused on purpose:**
 
   | To test… | Use |
@@ -298,6 +321,7 @@ npm test
 - `npm run test:frontend` runs the Week 8/9 data-quality answer-key tests and the Week 12 chart tests (`tests/chart-data.test.js`).
 - `test/fixtures.test.js` and `test/demo-emergency.test.js` check the Week 13 fixture import and the test-emergency switch.
 - `test/vendor.test.js` checks that the server delivers the Chart.js file the page loads.
+- Week 15: `test/frontend-api.test.js` checks the replay speed rates (D2); `test/fixtures.test.js` checks that airports load into a fresh database (D4).
 
 See [BACKEND.md](BACKEND.md) for configuration, usage limits, retention, and backend implementation details.
 

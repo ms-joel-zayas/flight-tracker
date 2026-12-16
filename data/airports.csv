@@ -1,0 +1,171 @@
+code,iata,icao,name,latitude,longitude
+0MA1,,0MA1,Massachusetts General Hospital Heliport,42.36366,-71.06914
+1MA1,,1MA1,Deaconess Nashoba Hospital Heliport,42.5765,-71.574
+ABE,ABE,KABE,Lehigh Valley International Airport,40.65177,-75.4428
+ACK,ACK,KACK,Nantucket Memorial Airport,41.2531,-70.0602
+AGC,AGC,KAGC,Allegheny County Airport,40.3544,-79.9302
+AMM,AMM,OJAI,Queen Alia International Airport,31.7226,35.9932
+AMS,AMS,EHAM,Amsterdam Airport Schiphol,52.3086,4.76389
+APC,APC,KAPC,Napa County Airport,38.2132,-122.281
+ARN,ARN,ESSA,Stockholm-Arlanda Airport,59.6519,17.9186
+ASH,ASH,KASH,Nashua Airport / Boire Field,42.7817,-71.5148
+ATH,ATH,LGAV,Athens Eleftherios Venizelos International Airport,37.9364,23.9445
+ATL,ATL,KATL,Hartsfield-Jackson Atlanta Intl,33.6407,-84.4277
+AUH,AUH,OMAA,Abu Dhabi International Airport,24.44376,54.65172
+AUS,AUS,KAUS,Austin Bergstrom International Airport,30.19754,-97.66202
+BAH,BAH,OBBI,Bahrain International Airport,26.2673,50.63764
+BCN,BCN,LEBL,Josep Tarradellas Barcelona-El Prat Airport,41.2971,2.07846
+BDL,BDL,KBDL,Bradley International Airport,41.93851,-72.68807
+BED,BED,KBED,Laurence G Hanscom Field,42.47,-71.289
+BER,BER,EDDB,Berlin Brandenburg Airport,52.35139,13.49389
+BGI,BGI,TBPB,Grantley Adams International Airport,13.0746,-59.4925
+BGR,BGR,KBGR,Bangor International Airport,44.8074,-68.8281
+BHX,BHX,EGBB,Birmingham International Airport,52.4539,-1.74803
+BNA,BNA,KBNA,Nashville International Airport,36.1245,-86.6782
+BOS,BOS,KBOS,Logan International Airport,42.3643,-71.0052
+BTV,BTV,KBTV,Burlington International Airport,44.4719,-73.1533
+BVY,BVY,KBVY,Beverly Regional Airport,42.5842,-70.9165
+BWI,BWI,KBWI,Baltimore/Washington International Thurgood Marshall Airport,39.1754,-76.6683
+CAI,CAI,HECA,Cairo International Airport,30.1219,31.4056
+CDG,CDG,LFPG,Charles de Gaulle International Airport,49.0128,2.55
+CGF,CGF,KCGF,Cuyahoga County Airport,41.5651,-81.4864
+CHS,CHS,KCHS,Charleston International Airport,32.8986,-80.0405
+CLE,CLE,KCLE,Cleveland Hopkins International Airport,41.4117,-81.8498
+CLT,CLT,KCLT,Charlotte Douglas International Airport,35.214,-80.9431
+CMH,CMH,KCMH,John Glenn Columbus International Airport,39.998,-82.8919
+CMN,CMN,GMMN,Mohammed V International Airport,33.3675,-7.58997
+CON,CON,KCON,Concord Municipal Airport,43.2027,-71.5023
+CPH,CPH,EKCH,Copenhagen Kastrup Airport,55.6179,12.656
+CUN,CUN,MMUN,Cancún International Airport,21.0365,-86.8771
+CVG,CVG,KCVG,Cincinnati Northern Kentucky International Airport,39.0488,-84.6678
+DAB,DAB,KDAB,Daytona Beach International Airport,29.1799,-81.0581
+DCA,DCA,KDCA,Ronald Reagan Washington National Airport,38.8521,-77.0377
+DEL,DEL,VIDP,Indira Gandhi International Airport,28.5665,77.1031
+DEN,DEN,KDEN,Denver Intl,39.8561,-104.6737
+DFW,DFW,KDFW,Dallas Fort Worth International Airport,32.8968,-97.038
+DOH,DOH,OTHH,Hamad International Airport,25.27306,51.60806
+DTW,DTW,KDTW,Detroit Metropolitan Wayne County Airport,42.2124,-83.3534
+DUB,DUB,EIDW,Dublin Airport,53.4213,-6.27007
+DUS,DUS,EDDL,Düsseldorf Airport,51.2895,6.76678
+DXB,DXB,OMDB,Dubai International Airport,25.2528,55.3644
+EDI,EDI,EGPH,Edinburgh Airport,55.95015,-3.37229
+EEN,EEN,KEEN,Dillant Hopkins Airport,42.8984,-72.2708
+ESN,ESN,KESN,Easton Airport / Newnam Field,38.8042,-76.069
+EWR,EWR,KEWR,Newark Liberty International Airport,40.6925,-74.1687
+FCO,FCO,LIRF,Rome–Fiumicino Leonardo da Vinci International Airport,41.80453,12.252
+FLL,FLL,KFLL,Fort Lauderdale Hollywood International Airport,26.0726,-80.1527
+FOK,FOK,KFOK,Francis S Gabreski Airport,40.8437,-72.6318
+FRA,FRA,EDDF,Frankfurt am Main Airport,50.03333,8.57056
+GND,GND,TGPY,Point Salines International Airport,12.0042,-61.7862
+GON,GON,KGON,Groton New London Airport,41.3301,-72.0451
+GVA,GVA,LSGG,Geneva Cointrin International Airport,46.2381,6.10895
+HEL,HEL,EFHK,Helsinki Vantaa Airport,60.3172,24.9633
+HFD,HFD,KHFD,Hartford Brainard Airport,41.7367,-72.6494
+HPN,HPN,KHPN,Westchester County Airport,41.067,-73.7076
+HYA,HYA,KHYA,Barnstable Municipal Boardman Polando Field,41.6693,-70.2804
+IAD,IAD,KIAD,Washington Dulles International Airport,38.9445,-77.4558
+IAH,IAH,KIAH,George Bush Intercontinental Houston Airport,29.9844,-95.3414
+ICN,ICN,RKSI,Incheon International Airport,37.4691,126.451
+ILM,ILM,KILM,Wilmington International Airport,34.2706,-77.9026
+IND,IND,KIND,Indianapolis International Airport,39.7173,-86.2944
+IST,IST,LTFM,İstanbul Airport,41.2613,28.74195
+JAX,JAX,KJAX,Jacksonville International Airport,30.4941,-81.6879
+JFK,JFK,KJFK,John F Kennedy International Airport,40.6398,-73.7789
+KCQX,,KCQX,Chatham Municipal Airport,41.6884,-69.9895
+KDMW,,KDMW,Carroll County Regional Jack B Poage Field,39.6083,-77.0077
+KECP,,KECP,Northwest Florida Beaches International Airport,30.35711,-85.79541
+KEF,KEF,BIKF,Keflavik International Airport,63.985,-22.6056
+KIKV,,KIKV,Ankeny Regional Airport,41.6914,-93.5664
+KMMK,,KMMK,Meriden Markham Municipal Airport,41.5087,-72.8295
+KTAN,,KTAN,Taunton Municipal King Field,41.8744,-71.0166
+LAS,LAS,KLAS,McCarran International Airport,36.0801,-115.152
+LAX,LAX,KLAX,Los Angeles International Airport,33.9425,-118.408
+LCI,LCI,KLCI,Laconia Municipal Airport,43.5727,-71.4189
+LEB,LEB,KLEB,Lebanon Municipal Airport,43.6261,-72.3042
+LEJ,LEJ,EDDP,Leipzig/Halle Airport,51.42389,12.23639
+LFW,LFW,DXXX,Lomé–Tokoin International Airport,6.16561,1.25451
+LGA,LGA,KLGA,La Guardia Airport,40.7772,-73.8726
+LGW,LGW,EGKK,London Gatwick Airport,51.1481,-0.19028
+LHR,LHR,EGLL,London Heathrow Airport,51.4706,-0.46194
+LIR,LIR,MRLB,Guanacaste Airport,10.5933,-85.5444
+LIS,LIS,LPPT,Humberto Delgado Airport (Lisbon Portela Airport),38.7813,-9.13592
+LWM,LWM,KLWM,Lawrence Municipal Airport,42.7172,-71.1234
+MAD,MAD,LEMD,Adolfo Suárez Madrid–Barajas Airport,40.47193,-3.56264
+MAN,MAN,EGCC,Manchester Airport,53.34938,-2.27952
+MBJ,MBJ,MKJS,Sangster International Airport,18.5037,-77.9134
+MCI,MCI,KMCI,Kansas City International Airport,39.2976,-94.7139
+MCO,MCO,KMCO,Orlando International Airport,28.4294,-81.309
+MDW,MDW,KMDW,Chicago Midway International Airport,41.786,-87.7524
+MEM,MEM,KMEM,Memphis International Airport,35.0424,-89.9767
+MEX,MEX,MMMX,Licenciado Benito Juarez International Airport,19.4363,-99.0721
+MHT,MHT,KMHT,Manchester-Boston Regional Airport,42.9326,-71.4357
+MIA,MIA,KMIA,Miami International Airport,25.7932,-80.2906
+MLB,MLB,KMLB,Melbourne Orlando International Airport,28.1028,-80.6453
+MSY,MSY,KMSY,Louis Armstrong New Orleans International Airport,29.9934,-90.258
+MUC,MUC,EDDM,Munich Airport,48.3538,11.7861
+MVY,MVY,KMVY,Martha's Vineyard Airport,41.3931,-70.6143
+MXP,MXP,LIMC,Malpensa International Airport,45.6306,8.72811
+MYR,MYR,KMYR,Myrtle Beach International Airport,33.6797,-78.9283
+NAS,NAS,MYNN,Lynden Pindling International Airport,25.039,-77.4662
+NCO,NCO,KOQU,Quonset State Airport,41.5971,-71.4121
+NH69,,NH69,Windsock Village Airport,43.8306,-71.187
+NPT,NPT,KUUU,Newport State Airport,41.5324,-71.2815
+NUQ,NUQ,KNUQ,Moffett Federal Airfield,37.4161,-122.049
+OAJ,OAJ,KOAJ,Albert J Ellis Airport,34.8292,-77.6121
+OGG,OGG,PHOG,Kahului Airport,20.8986,-156.42999
+ORD,ORD,KORD,Chicago O'Hare International Airport,41.9786,-87.9048
+ORF,ORF,KORF,Norfolk International Airport,36.8946,-76.2012
+ORH,ORH,KORH,Worcester Regional Airport,42.2673,-71.8757
+ORL,ORL,KORL,Orlando Executive Airport,28.5455,-81.3329
+OWD,OWD,KOWD,Norwood Memorial Airport,42.1905,-71.1729
+PBI,PBI,KPBI,Palm Beach International Airport,26.6832,-80.0956
+PDX,PDX,KPDX,Portland International Airport,45.5887,-122.598
+PHL,PHL,KPHL,Philadelphia International Airport,39.8719,-75.2411
+PHX,PHX,KPHX,Phoenix Sky Harbor International Airport,33.4353,-112.00591
+PIT,PIT,KPIT,Pittsburgh International Airport,40.4915,-80.2329
+POP,POP,MDPP,Gregorio Luperon International Airport,19.7579,-70.57
+PQI,PQI,KPQI,Presque Isle International Airport,46.689,-68.0448
+PSM,PSM,KPSM,Portsmouth International at Pease Airport,43.0779,-70.8233
+PTY,PTY,MPTO,Tocumen International Airport,9.07136,-79.3835
+PUJ,PUJ,MDPC,Punta Cana International Airport,18.5674,-68.3634
+PVD,PVD,KPVD,Theodore Francis Green State Airport,41.72504,-71.42567
+PWM,PWM,KPWM,Portland International Jetport,43.6462,-70.3093
+RDU,RDU,KRDU,Raleigh Durham International Airport,35.8776,-78.7875
+RIC,RIC,KRIC,Richmond International Airport,37.5052,-77.3197
+RSW,RSW,KRSW,Southwest Florida International Airport,26.5362,-81.7552
+RUT,RUT,KRUT,Rutland - Southern Vermont Regional Airport,43.5294,-72.9496
+SAL,SAL,MSLP,Monseñor Óscar Arnulfo Romero International Airport,13.4409,-89.0557
+SAV,SAV,KSAV,Savannah Hilton Head International Airport,32.1276,-81.2021
+SDF,SDF,KSDF,Louisville Muhammad Ali International Airport,38.1744,-85.736
+SEA,SEA,KSEA,Seattle-Tacoma Intl,47.4502,-122.3088
+SFM,SFM,KSFM,Sanford Seacoast Regional Airport,43.3939,-70.708
+SFO,SFO,KSFO,San Francisco Intl,37.6213,-122.379
+SFZ,SFZ,KSFZ,North Central State Airport,41.9208,-71.4914
+SGR,SGR,KSGR,Sugar Land Regional Airport,29.6223,-95.6565
+SHJ,SHJ,OMSJ,Sharjah International Airport,25.3286,55.5172
+SIN,SIN,WSSS,Singapore Changi Airport,1.35019,103.994
+SJO,SJO,MROC,Juan Santamaría International Airport,9.99386,-84.2088
+SJU,SJU,TJSJ,Luis Munoz Marin International Airport,18.4394,-66.0018
+SLC,SLC,KSLC,Salt Lake City International Airport,40.78575,-111.97975
+SLK,SLK,KSLK,Adirondack Regional Airport,44.3853,-74.2062
+SNN,SNN,EINN,Shannon Airport,52.702,-8.92482
+SRQ,SRQ,KSRQ,Sarasota Bradenton International Airport,27.3954,-82.5544
+SSI,SSI,KSSI,St Simons Island Airport,31.1518,-81.3913
+STL,STL,KSTL,St Louis Lambert International Airport,38.7487,-90.37
+STN,STN,EGSS,London Stansted Airport,51.885,0.235
+SXM,SXM,TNCM,Princess Juliana International Airport,18.041,-63.1089
+TEB,TEB,KTEB,Teterboro Airport,40.8501,-74.0608
+TLV,TLV,LLBG,Ben Gurion International Airport,32.0114,34.8867
+TPA,TPA,KTPA,Tampa International Airport,27.9755,-82.5332
+TYS,TYS,KTYS,McGhee Tyson Airport,35.811,-83.994
+VCE,VCE,LIPZ,Venice Marco Polo Airport,45.5053,12.3519
+VIE,VIE,LOWW,Vienna International Airport,48.1103,16.5697
+VRB,VRB,KVRB,Vero Beach Regional Airport,27.6556,-80.4179
+WAW,WAW,EPWA,Warsaw Chopin Airport,52.1657,20.9671
+XJD,XJD,OTBH,Al Udeid Air Base,25.1173,51.315
+YHZ,YHZ,CYHZ,Halifax / Stanfield International Airport,44.8808,-63.5086
+YMX,YMX,CYMX,Montreal International (Mirabel) Airport,45.6795,-74.0387
+YQB,YQB,CYQB,Quebec Jean Lesage International Airport,46.7911,-71.3933
+YUL,YUL,CYUL,Montreal / Pierre Elliott Trudeau International Airport,45.4706,-73.7408
+YYZ,YYZ,CYYZ,Lester B. Pearson International Airport,43.6772,-79.6306
+ZRH,ZRH,LSZH,Zürich Airport,47.45806,8.54806

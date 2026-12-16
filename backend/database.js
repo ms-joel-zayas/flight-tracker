@@ -317,6 +317,23 @@ export class HistoryStore {
 
   // Week 13: write rows from a CSV export back into SQLite as fixtures (see scripts/import-csv.js).
   // INSERT OR REPLACE: importing the same file twice, or over rows still in the database, is safe.
+  // Week 15 (D4): airport positions for imported recordings (data/airports.csv), so a fresh
+  // database can draw airports and the dashed projected path (REQ-06).
+  importAirports(airports, updatedAtMs = Date.now()) {
+    const insertAll = this.database.transaction((items) => {
+      for (const airport of items) this.insertAirport.run({ ...airport, updated_at: updatedAtMs });
+      return items.length;
+    });
+    return insertAll(airports);
+  }
+
+  getAirportsByCodes(codes) {
+    const wanted = new Set(codes);
+    return this.database.prepare("SELECT * FROM airports ORDER BY code").all()
+      .filter((row) => wanted.has(row.code))
+      .map(rowToAirport);
+  }
+
   importFixturePositions(rows) {
     const insertAll = this.database.transaction((items) => {
       for (const item of items) this.upsertFixturePosition.run(item);

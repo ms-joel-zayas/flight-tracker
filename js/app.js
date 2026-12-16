@@ -40,6 +40,7 @@ import {
   formatAge,
   formatClock,
   formatVerticalRate,
+  replayFrameDelayMs,
   requestJson,
 } from "./api.js";
 import { CHART_FIELDS, buildSeries, summarizeSeries } from "./chart-data.js";
@@ -540,8 +541,10 @@ function renderMap() {
 // REQ-05: filtered-out aircraft are hidden in the list and dimmed on the map
 function renderFlights() {
   let visible = 0;
+  let selectedHidden = false;
   for (const aircraft of currentAircraft()) {
     const matches = flightMatches(aircraft);
+    if (aircraft.id === state.selectedId && !matches) selectedHidden = true;
     const row = rowById.get(aircraft.id);
     const marker = markerById.get(aircraft.id);
     if (row) row.parentElement.hidden = !matches;
@@ -550,6 +553,9 @@ function renderFlights() {
     if (matches) visible += 1;
   }
   aircraftCount.textContent = `${visible} AIRCRAFT`;
+  // Week 15 fix for D3 (docs/DEFECTS.md): when a search or filter hides the selected aircraft,
+  // close its panel, so the screen never shows details for an aircraft the list no longer shows.
+  if (selectedHidden) closeDetail();
   emptyNote.hidden = visible > 0;
   // Two different situations: nothing arrived at all, or the search/filters hide everything.
   if (currentAircraft().length === 0) {
@@ -1159,13 +1165,9 @@ async function setMode(mode) {
   fitLiveRegion();
 }
 
+// REQ-07 / D2 fix (Week 15): 1x = a new frame every 8 s, 2x = 4 s, 5x = 1.6 s, 10x = 0.8 s.
 function replayDelay() {
-  const current = state.replayFrames[state.replayIndex];
-  const next = state.replayFrames[state.replayIndex + 1];
-  const recordedDelay = current && next
-    ? Date.parse(next.timestamp) - Date.parse(current.timestamp)
-    : (Number(state.meta.refreshIntervalSeconds) || 30) * 1000;
-  return Math.max(250, Math.min(30_000, recordedDelay / state.speed));
+  return replayFrameDelayMs(state.speed);
 }
 
 function scheduleNextFrame() {

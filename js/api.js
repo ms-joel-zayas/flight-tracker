@@ -135,3 +135,16 @@ export function currentUpdateAgeSeconds(meta, now = Date.now()) {
   const reportedAge = Number(meta.updateAgeSeconds);
   return Number.isFinite(reportedAge) ? Math.max(0, reportedAge) : null;
 }
+
+/*
+ * Week 15 fix for D2 (docs/DEFECTS.md): replay speed no longer depends on the gap between
+ * recorded frames. Frames are 15 minutes apart, and the old "gap ÷ speed, capped at 30 s"
+ * made every speed wait 30 s. Now 1x shows a new frame every 8 s and each speed divides that.
+ */
+export const REPLAY_FRAME_MS_AT_1X = 8000;
+
+export function replayFrameDelayMs(speed) {
+  const value = Number(speed);
+  const safeSpeed = Number.isFinite(value) && value > 0 ? value : 1;
+  return Math.max(250, Math.round(REPLAY_FRAME_MS_AT_1X / safeSpeed));
+}
