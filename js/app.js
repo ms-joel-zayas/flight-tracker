@@ -1112,13 +1112,10 @@ async function setMode(mode) {
   fitLiveRegion();
 }
 
+// REQ-07 / D2 fix (Week 15): 1x = a new frame every 8 s, 2x = 4 s, 5x = 1.6 s, 10x = 0.8 s.
+// REQ-07 / D2 fix (Week 15): 1x = a new frame every 8 s, 2x = 4 s, 5x = 1.6 s, 10x = 0.8 s.
 function replayDelay() {
-  const current = state.replayFrames[state.replayIndex];
-  const next = state.replayFrames[state.replayIndex + 1];
-  const recordedDelay = current && next
-    ? Date.parse(next.timestamp) - Date.parse(current.timestamp)
-    : (Number(state.meta.refreshIntervalSeconds) || 30) * 1000;
-  return Math.max(250, Math.min(30_000, recordedDelay / state.speed));
+  return 8000 / state.speed;
 }
 
 
