@@ -1165,6 +1165,51 @@ function setSpeed(speed) {
   scheduleNextFrame();
 }
 
+/* ---------- CSV download of the loaded replay day ---------- */
+const CSV_COLUMNS = [
+  "frameIndex", "timestamp", "id", "aircraftId", "callsign", "tailNumber",
+  "latitude", "longitude", "altitudeFeet", "speedKnots", "headingDegrees",
+  "verticalRateFpm", "squawk", "onGround", "origin", "destination", "emergency",
+];
+
+function csvCell(value) {
+  if (value === null || value === undefined) return "";
+  const text = String(value);
+  // wrap in quotes if the value has a comma, quote, or line break
+  return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+}
+
+function buildReplayCsv() {
+  const lines = [CSV_COLUMNS.join(",")];
+  state.replayFrames.forEach((frame, frameIndex) => {
+    const timestamp = frame.timestamp || frame.capturedAt || "";
+    for (const raw of frame.aircraft || []) {
+      const item = replayPoint(raw);
+      const row = {
+        ...item,
+        frameIndex,
+        timestamp,
+        emergency: item.emergency ? "yes" : "no",
+      };
+      lines.push(CSV_COLUMNS.map((column) => csvCell(row[column])).join(","));
+    }
+  });
+  return lines.join("\n");
+}
+
+function downloadReplayCsv() {
+  if (!state.replayFrames.length) return;
+  const blob = new Blob([buildReplayCsv()], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `flight-replay-${replayDate.value || "data"}.csv`;
+  document.body.appendChild(link); // needed for Safari
+  link.click();
+  document.body.removeChild(link);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 /* ---------- 8. Connect clicks and keyboard input to update functions ---------- */
 function wireEvents() {
   flightList.addEventListener("click", (event) => {
@@ -1212,6 +1257,7 @@ function wireEvents() {
   scrubber.addEventListener("input", () => goToReplayFrame(Number(scrubber.value)));
   $$("[data-speed]").forEach((button) => {
     button.addEventListener("click", () => setSpeed(Number(button.dataset.speed)));
+  $("#replay-download").addEventListener("click", downloadReplayCsv);
   });
 
   $("#alert-dismiss").addEventListener("click", () => {
